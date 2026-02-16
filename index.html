@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PrintPro Digital Printing - Percetakan Online Terlengkap</title>
+<meta name="description" content="Jasa Percetakan Digital Modern & Cepat">
+<meta name="theme-color" content="#0d6efd">
+
+<link rel="icon" href="favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+   <style>
+:root {
+    --primary-color: #0a2647;
+    --secondary-color: #fd7e14;
+    --light-bg: #f8f9fa;
+    --dark-overlay: rgba(10, 38, 71, 0.85);
+    --transition: all 0.3s ease;
+}
+
+/* --- BASE --- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* SCROLL REVEAL BASE */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Variasi arah */
+.reveal-left {
+    transform: translateX(-60px);
+}
+
+.reveal-right {
+    transform: translateX(60px);
+}
+
+.reveal.active.reveal-left,
+.reveal.active.reveal-right {
+    transform: translateX(0);
+}
+
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background-color: #fff;
+}
+
+/* --- UTILITIES --- */
+.text-primary-custom { color: var(--primary-color); }
+.text-secondary-custom { color: var(--secondary-color); }
+.bg-primary-custom { background-color: var(--primary-color); }
+.bg-secondary-custom { background-color: var(--secondary-color); }
+
+.section-padding {
+    padding: 80px 0;
+}
+
+@media (max-width:768px){
+    .section-padding {
+        padding: 50px 0;
+    }
+}
+
+/* --- BUTTON --- */
+.btn-primary-custom {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.btn-primary-custom:hover {
+    background-color: #e3690b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(253,126,20,0.3);
+    color: #fff;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: #333;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link::after {
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    bottom:-4px;
+    left:0;
+    background:var(--secondary-color);
+    transition:0.3s;
+}
+
+.nav-link:hover::after {
+    width:100%;
+}
+
+.nav-link.active {
+    color: var(--secondary-color) !important;
+}
+
+/* --- HERO --- */
+.hero-section {
+    background: url('https://picsum.photos/1920/1080?grayscale') no-repeat center/cover;
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--dark-overlay);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* --- SERVICE CARD --- */
+.service-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    overflow: hidden;
+    height: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+/* --- PRODUCT CARD --- */
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    transition: var(--transition);
+    background: white;
+    overflow: hidden;
+    height: 100%;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    transform: translateY(-6px);
+}
+
+.product-img-wrapper {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.product-card:hover img {
+    transform: scale(1.12);
+}
+
+.badge-promo {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* --- CART --- */
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- FLOATING --- */
+.floating-sidebar {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.float-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.float-btn:hover {
+    transform: scale(1.12);
+    color: white;
+}
+
+.btn-wa { background: #25D366; }
+.btn-ig { background: #E1306C; }
+.btn-top { background: var(--primary-color); display: none; }
+
+/* --- FOOTER --- */
+footer {
+    background: #051a33;
+    color: white;
+    padding-top: 60px;
+}
+
+.footer-link {
+    color: #aaa;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.footer-link:hover {
+    color: var(--secondary-color);
+    padding-left: 6px;
+}
+
+/* --- LOADER --- */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbar-example" tabindex="0">
+  
+   <div id="loader">
+      <div class="spinner-border text-primary"
+      role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar-example">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-print me-2 text-secondary-custom"></i>PrintPro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalog">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#process">Proses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-outline-primary position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cart-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<section id="home" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInUp">
+            Cetak Ide Brilian Anda<br>
+            <span class="text-secondary-custom">Dengan Kualitas Terbaik</span>
+        </h1>
+
+        <p class="lead mb-5 animate__animated animate__fadeInUp animate__delay-1s">
+            Mitra percetakan digital profesional untuk kebutuhan bisnis UMKM hingga korporat. Cepat, Murah, dan Berkualitas.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 reveal">
+            <a href="#catalog" class="btn btn-primary-custom btn-lg">
+                <i class="fas fa-book-open me-2"></i>Lihat Katalog
+            </a>
+
+            <a href="https://wa.me/6285819419268"
+               class="btn btn-outline-light btn-lg rounded-pill">
+               <i class="fab fa-whatsapp me-2"></i>Konsultasi Gratis
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section-padding bg-white">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 mb-4 reveal">
+                <img src="https://picsum.photos/600/400?random=1"
+                     class="img-fluid rounded-4 shadow"
+                     alt="Tentang PrintPro">
+            </div>
+
+            <div class="col-lg-6">
+
+                <h6 class="text-secondary-custom fw-bold text-uppercase reveal">
+                    Tentang Kami
+                </h6>
+
+                <h2 class="mb-4 fw-bold text-primary-custom reveal">
+                    Solusi Percetakan One-Stop Service
+                </h2>
+
+                <p class="text-muted reveal">
+                    PrintPro hadir sejak 2015 melayani ribuan pelanggan dengan dedikasi tinggi.
+                    Kami menggunakan mesin offset dan digital terbaru untuk memastikan hasil cetak
+                    yang tajam dan presisi.
+                </p>
+
+                <div class="row mt-4 text-center reveal">
+
+                    <div class="col-4">
+                        <h3 class="fw-bold text-primary-custom">5k+</h3>
+                        <small>Proyek Selesai</small>
+                    </div>
+
+                    <div class="col-4">
+                        <h3 class="fw-bold text-primary-custom">98%</h3>
+                        <small>Klien Puas</small>
+                    </div>
+
+                    <div class="col-4">
+                        <h3 class="fw-bold text-primary-custom">24h</h3>
+                        <small>Layanan Cepat</small>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section-padding bg-light">
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <h6 class="text-secondary-custom fw-bold">LAYANAN KAMI</h6>
+            <h2 class="fw-bold text-primary-custom">Apa yang Bisa Kami Cetak?</h2>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 col-sm-6 reveal reveal-delay-1">
+                <div class="service-card bg-white p-4 text-center h-100">
+                    <i class="fas fa-scroll service-icon"></i>
+                    <h4>Banner & Spanduk</h4>
+                    <p class="text-muted small">Cetak banner outdoor/indoor bahan flexy dengan ketahanan cuaca tinggi.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 reveal reveal-delay-2">
+                <div class="service-card bg-white p-4 text-center h-100">
+                    <i class="fas fa-id-card service-icon"></i>
+                    <h4>Kartu Nama</h4>
+                    <p class="text-muted small">Desain elegan dengan finishing laminasi doff, glossy, atau spot UV.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 reveal reveal-delay-3">
+                <div class="service-card bg-white p-4 text-center h-100">
+                    <i class="fas fa-box-open service-icon"></i>
+                    <h4>Packaging</h4>
+                    <p class="text-muted small">Kemasan produk custom untuk meningkatkan nilai jual brand Anda.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 reveal reveal-delay-1">
+                <div class="service-card bg-white p-4 text-center h-100">
+                    <i class="fas fa-tshirt service-icon"></i>
+                    <h4>Merchandise</h4>
+                    <p class="text-muted small">Sablon kaos, mug, tumbler, dan souvenir perusahaan lainnya.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 reveal reveal-delay-2">
+                <div class="service-card bg-white p-4 text-center h-100">
+                    <i class="fas fa-book service-icon"></i>
+                    <h4>Buku & Majalah</h4>
+                    <p class="text-muted small">Jilid softcover maupun hardcover dengan kualitas kertas premium.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 reveal reveal-delay-3">
+                <div class="service-card bg-white p-4 text-center h-100">
+                    <i class="fas fa-sticky-note service-icon"></i>
+                    <h4>Stiker Label</h4>
+                    <p class="text-muted small">Stiker chromo, vinyl, transparan, cutting sesuai pola (kiss cut/die cut).</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="catalog" class="section-padding">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap reveal">
+
+            <div>
+                <h6 class="text-secondary-custom fw-bold">KATALOG PRODUK</h6>
+                <h2 class="fw-bold text-primary-custom">Pilih Kebutuhan Anda</h2>
+            </div>
+
+            <div class="btn-group mt-3 mt-md-0" role="group" id="category-filters">
+                <button type="button" class="btn btn-outline-primary active" data-filter="all">Semua</button>
+                <button type="button" class="btn btn-outline-primary" data-filter="Banner">Banner</button>
+                <button type="button" class="btn btn-outline-primary" data-filter="Stiker">Stiker</button>
+                <button type="button" class="btn btn-outline-primary" data-filter="Merchandise">Merch</button>
+            </div>
+
+        </div>
+
+        <div class="row g-4 reveal" id="product-list">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2">Memuat Katalog...</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-padding bg-primary-custom text-white">  
+    <div class="container">  
+        <div class="row align-items-center">  
+            <div class="col-lg-5 mb-4 mb-lg-0">  
+                <h2 class="fw-bold mb-3">Hitung Estimasi Harga</h2>  
+                <p class="opacity-75 mb-4">Gunakan kalkulator sederhana ini untuk mendapatkan perkiraan biaya cetak banner standar Anda.</p>  
+                <ul class="list-unstyled">  
+                    <li class="mb-2"><i class="fas fa-check-circle text-secondary-custom me-2"></i> Harga Transparan</li>  
+                    <li class="mb-2"><i class="fas fa-check-circle text-secondary-custom me-2"></i> Tanpa Biaya Tersembunyi</li>  
+                    <li><i class="fas fa-check-circle text-secondary-custom me-2"></i> Diskon Jumlah Banyak</li>  
+                </ul>  
+            </div>  
+            <div class="col-lg-7">  
+                <div class="bg-white text-dark p-4 rounded-4 shadow">  
+                    <form id="estimator-form">  
+                        <div class="row g-3">  
+                            <div class="col-md-6">  
+                                <label class="form-label">Panjang (meter)</label>  
+                                <input type="number" class="form-control" id="est-length" value="1" min="1">  
+                            </div>  
+                            <div class="col-md-6">  
+                                <label class="form-label">Lebar (meter)</label>  
+                                <input type="number" class="form-control" id="est-width" value="1" min="1">  
+                            </div>  
+                            <div class="col-md-6">  
+                                <label class="form-label">Bahan</label>  
+                                <select class="form-select" id="est-material">  
+                                    <option value="25000">Flexy 280gr (Rp 25k/m²)</option>  
+                                    <option value="35000">Flexy 340gr (Rp 35k/m²)</option>  
+                                    <option value="50000">Korcin 440gr (Rp 50k/m²)</option>  
+                                </select>  
+                            </div>  
+                            <div class="col-md-6">  
+                                <label class="form-label">Jumlah Pcs</label>  
+                                <input type="number" class="form-control" id="est-qty" value="1" min="1">  
+                            </div>  
+                            <div class="col-12 mt-4">  
+                                <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded border">  
+                                    <span class="fw-bold">Estimasi Total:</span>  
+                                    <span class="h4 text-primary-custom fw-bold mb-0" id="est-total">25000</span>  
+                                </div>  
+                            </div>  
+                        </div>  
+                    </form>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>
+
+<section id="process" class="section-padding">
+    <div class="container">
+        <div class="row">
+
+            <!-- KIRI — reveal dari kiri -->
+            <div class="col-lg-6 mb-5 reveal-left">
+
+                <h6 class="text-secondary-custom fw-bold">CARA ORDER</h6>
+                <h2 class="fw-bold text-primary-custom mb-4">4 Langkah Mudah</h2>
+
+                <!-- Step 1 -->
+                <div class="d-flex mb-4 reveal delay-1">
+                    <div class="flex-shrink-0">
+                        <span class="bg-primary-custom text-white rounded-circle d-flex align-items-center justify-content-center"
+                              style="width:50px;height:50px;font-weight:bold;">1</span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="fw-bold">Konsultasi & File</h5>
+                        <p class="text-muted">Kirim file desain Anda atau konsultasikan kebutuhan desain dengan tim kami.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="d-flex mb-4 reveal delay-2">
+                    <div class="flex-shrink-0">
+                        <span class="bg-primary-custom text-white rounded-circle d-flex align-items-center justify-content-center"
+                              style="width:50px;height:50px;font-weight:bold;">2</span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="fw-bold">Pembayaran</h5>
+                        <p class="text-muted">Lakukan pembayaran melalui transfer bank atau e-wallet.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="d-flex mb-4 reveal delay-3">
+                    <div class="flex-shrink-0">
+                        <span class="bg-primary-custom text-white rounded-circle d-flex align-items-center justify-content-center"
+                              style="width:50px;height:50px;font-weight:bold;">3</span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="fw-bold">Proses Produksi</h5>
+                        <p class="text-muted">Pesanan Anda segera diproses dengan mesin modern kami.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="d-flex reveal delay-3">
+                    <div class="flex-shrink-0">
+                        <span class="bg-secondary-custom text-white rounded-circle d-flex align-items-center justify-content-center"
+                              style="width:50px;height:50px;font-weight:bold;">4</span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="fw-bold">Pengiriman</h5>
+                        <p class="text-muted">Barang dikirim via kurir instan atau ekspedisi ke seluruh Indonesia.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- KANAN — reveal dari kanan -->
+            <div class="col-lg-6 reveal-right">
+                <div class="card border-0 shadow-sm h-100 reveal delay-1">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-4">Tren Order Bulanan</h5>
+                        <canvas id="salesChart"></canvas>
+                        <p class="text-center text-muted small mt-3">
+                            *Data demo statistik pesanan
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+<div class="container text-center">
+
+<h6 class="text-secondary-custom fw-bold reveal">TESTIMONI</h6>
+<h2 class="fw-bold text-primary-custom mb-5 reveal delay-1">
+Apa Kata Mereka?
+</h2>
+
+<div id="testimonialCarousel"
+     class="carousel slide reveal delay-2"
+     data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<div class="row justify-content-center">
+<div class="col-md-8">
+<i class="fas fa-quote-left fa-2x text-secondary-custom mb-3"></i>
+
+<p class="lead fst-italic">
+"Hasil cetaknya sangat tajam, warnanya keluar banget. Pelayanan admin juga ramah dan fast response. Recommended!"
+</p>
+
+<div class="mt-4">
+<img src="https://randomuser.me/api/portraits/men/32.jpg"
+     class="rounded-circle mb-2"
+     width="60"
+     alt="User">
+
+<h6 class="fw-bold mb-0">Budi Santoso</h6>
+<small class="text-muted">Owner UMKM Kuliner</small>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="carousel-item">
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<i class="fas fa-quote-left fa-2x text-secondary-custom mb-3"></i>
+
+<p class="lead fst-italic">
+"Pesan banner jam 9 pagi, sore sudah bisa diambil. Kecepatan dan kualitasnya mantap sekali."
+</p>
+
+<div class="mt-4">
+<img src="https://randomuser.me/api/portraits/women/44.jpg"
+     class="rounded-circle mb-2"
+     width="60"
+     alt="User">
+
+<h6 class="fw-bold mb-0">Siti Aminah</h6>
+<small class="text-muted">Event Organizer</small>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev"
+        type="button"
+        data-bs-target="#testimonialCarousel"
+        data-bs-slide="prev">
+<span class="carousel-control-prev-icon bg-primary rounded-circle"></span>
+</button>
+
+<button class="carousel-control-next"
+        type="button"
+        data-bs-target="#testimonialCarousel"
+        data-bs-slide="next">
+<span class="carousel-control-next-icon bg-primary rounded-circle"></span>
+</button>
+
+</div>
+</div>
+</section>
+
+<section id="contact" class="section-padding">
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-6">
+<h6 class="text-secondary-custom fw-bold">HUBUNGI KAMI</h6>
+<h2 class="fw-bold text-primary-custom mb-4">Lokasi &Kontak</h2>
+<p class="mb-4">Kunjungi workshop kami atau hubungi kontak di bawah untuk konsultasi.</p>
+<div class="d-flex mb-3">
+<div class="me-3 text-secondary-custom"><i class="fas fa-map-marker-alt fa-lg"></i></div>
+<div>
+<h6 class="fw-bold">Alamat</h6>
+<p class="text-muted">Jl. Percetakan Negara No. 123, Jakarta Pusat</p>
+</div>
+</div>
+<div class="d-flex mb-3">
+<div class="me-3 text-secondary-custom"><i class="fas fa-phone-alt fa-lg"></i></div>
+<div>
+<h6 class="fw-bold">Telepon/WA</h6>
+<p class="text-muted">+62 858 1941 9268</p>
+</div>
+</div>
+<div class="d-flex mb-3">
+<div class="me-3 text-secondary-custom"><i class="fas fa-clock fa-lg"></i></div>
+<div>
+<h6 class="fw-bold">Jam Operasional</h6>
+<p class="text-muted">Senin Sabtu: 08.00 - 17.00 WIB</p>
+</div>
+</div>
+<div class="ratio ratio-16x9 mt-4 rounded shadow overflow-hidden"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.81956135000001!3d-6.194741399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e67356080477!2sBundaran%20HI!5e0!3m2!1sid!2sid!4v1677648325000!5m2!1sid!2sid" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</div>
+
+<div class="col-lg-6">
+
+<div class="card border-0 shadow p-4">
+
+<h4 class="fw-bold mb-4">Kirim Pesan</h4>
+
+<form onsubmit="event.preventDefault(); alert('Pesan terkirim! (Demo)');">
+
+<div class="mb-3">
+
+<label class="form-label">Nama Lengkap</label>
+
+<input type="text" class="form-control" required></div>
+
+<div class="mb-3">
+
+<label class="form-label">Email</label>
+
+<input type="email" class="form-control" required></div>
+
+<div class="mb-3">
+
+<label class="form-label">Subjek</label>
+
+<input type="text" class="form-control"></div>
+
+<div class="mb-3">
+  
+<label class="form-label">Pesan</label>
+
+<textarea class="form-control" rows="4" required></textarea></div>
+
+<button type="submit" class="btn btn-primary-custom w-100">Kirim Pesan</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container pb-5"> 
+<div class="row g-4">
+<div class="col-lg-4"> 
+<h3 class="fw-bold text-white mb-3"><i class="fas fa-print me-2 text-secondary-custom"></i>PrintPro</h3>
+
+<p class="text-secondary small">Partner percetakan terpercaya untuk bisnis Anda. Mengedepankan kualitas, kecepatan, dan harga kompetitif.</p>
+
+<div class="d-flex gap-3 mt-4">
+  <a href="#" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+
+<a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+
+<a href="#" class="text-white"><i class="fab fa-tiktok fa-lg"></i></a>
+
+<a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+</div> 
+</div> 
+
+<div class="col-lg-2 col-6"> 
+<h5 class="fw-bold mb-3 text-secondary-custom">Tautan</h5>
+<ul class="list-unstyled"> 
+
+<li class="mb-2"><a href="#home" class="footer-link">Beranda</a></li>
+
+<li class="mb-2"><a href="#catalog" class="footer-link">Katalog</a></li>
+
+<li class="mb-2"><a href="#process" class="footer-link">Cara Order</a></li> 
+
+<li class="mb-2"><a href="#contact" class="footer-link">Kontak</a></li>
+</ul>
+</div> 
+
+<div class="col-lg-2 col-6">
+<h5 class="fw-bold mb-3 text-secondary-custom">Layanan</h5>
+
+<ul class="list -unstyled">
+
+<li class="mb-2"><a href="#" class="footer-link">Banner</a></li>
+
+<li class="mb-2"><a href="#" class="footer-link">Kartu Nama</a></li>
+
+<li class="mb-2"><a href="#" class="footer-link">Brosur</a></li>
+
+<li class="mb-2"><a href="#" class="footer-link">Stiker</a></li>
+</ul>
+</div>
+
+<div class="col-lg-4">
+<h5 class="fw-bold mb-3 text-secondary-custom">Newsletter</h5>
+
+<p class="small text-secondary">Dapatkan info promo terbaru.</p>
+
+<div class="input-group mb-3">
+<input type="text" class="form-control" placeholder="Email anda">
+<button class="btn btn-primary-custom" type="button">Subscribe</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="text-center py-3 border-top border-secondary"><small>&copy; 2023 PrintPro Digital Printing. All Rights Reserved.</small>
+</div>
+</footer>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+
+<div class="offcanvas-header bg-light">
+<h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+<i class="fas fa-shopping-bag me-2"></i>Keranjang Belanja
+</h5>
+
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+</div>
+
+<div class="offcanvas-body d-flex flex-column">
+
+<div id="cart-items-container" class="flex-grow-1 overflow-auto">
+<div class="text-center mt-5 text-muted">
+<i class="fas fa-shopping-cart fa-3x mb-3 opacity-25"></i>
+<p>Keranjang masih kosong.</p>
+</div>
+</div>
+
+<div class="border-top pt-3 mt-3">
+<div class="d-flex justify-content-between mb-3">
+<span class="fw-bold">Total:</span>
+<span class="fw-bold text-primary-custom fs-5" id="cart-total-price">Rp 0</span>
+</div>
+
+<button class="btn btn-primary-custom w-100"
+data-bs-toggle="modal"
+data-bs-target="#checkoutModal"
+id="btn-checkout"
+disabled>
+Checkout via WhatsApp
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+  
+<h5 class="modal-title fw-bold">Form Pemesanan</h5>
+
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<form id="checkout-form">
+
+<div class="mb-3">
+
+<label class="form-label">Nama Penerima</label>
+
+<input type="text" class="form-control" id="cust-name" required>
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Alamat Lengkap</label>
+
+<textarea class="form-control" id="cust-address" rows="2" required></textarea>
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Catatan Tambahan</label>
+
+<textarea class="form-control" id="cust-note" rows="2" placeholder="Contoh: File sudah dikirim via email..."></textarea>
+</div>
+</form>
+</div>
+
+<div class="modal-footer">
+
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+
+<button type="button" class="btn btn-success" onclick="processCheckout()"><i class="fab fa-whatsapp me-2"></i>Kirim Pesanan</button>
+</div>
+</div> 
+</div> 
+</div>
+
+<div class="floating-sidebar">
+
+<a href="https://wa.me/6285819419268" class="float-btn btn-wa" target="_blank" title="Chat WhatsApp"><i class="fab fa-whatsapp fa-lg"></i></a>
+
+<a href="#" class="float-btn btn-ig" target="_blank" title="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
+
+<a href="#" class="float-btn btn-top" id="scrollTopBtn" onclick="window.scrollTo(0,0)" title="Ke Atas"><i class="fas fa-arrow-up"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+// KONFIGURASI GOOGLE SHEET
+// Ganti ID_SHEET dengan ID Google Sheet Anda yang sudah dipublish public
+const SHEET_ID = '1dGhSk9Vdlw4oRFmGKZkMq-63UbWuDdrTqjPHeV_17kM';
+const SHEET_TAB = 'Sheet1';
+const API_URL = `https://opensheet.elk.sh/${SHEET_ID}/${SHEET_TAB}`;
+
+
+// Data Mockup (Fallback jika API Gagal/Belum diset)
+const MOCK_PRODUCTS = [
+{ id: 1, nama: "Cetak Banner Outdoor", kategori: "Banner", harga: 25000, gambar: "https://picsum.photos/300/200?random=1", deskripsi: "Bahan Flexy 280gr High Res", promo: true },
+
+{ id: 2, nama: "Kartu Nama 1 Box", kategori: "Offset", harga: 45000, gambar: "https://picsum.photos/300/200?random=2", deskripsi: "Art Carton 260gr + Box", promo: false },
+
+{ id: 3, nama: "Stiker Vinyl A3+", kategori: "Stiker", harga: 15000, gambar: "https://picsum.photos/300/200?random=3", deskripsi: "Print & Cut Kiss Cut", promo: false },
+
+{ id: 4, nama: "X-Banner Stand", kategori: "Banner", harga: 85000, gambar: "https://picsum.photos/300/200?random=4", deskripsi: "Termasuk tiang dan cetak", promo: true },
+
+{ id: 5, nama: "Mug Custom", kategori: "Merchandise", harga: 30000, gambar: "https://picsum.photos/300/200?random=5", deskripsi: "Sablon sublim tahan panas", promo: false },
+
+{ id: 6, nama: "Brosur A5 1 Rim", kategori: "Offset", harga: 350000, gambar: "https://picsum.photos/300/200?random=6", deskripsi: "Art Paper 150gr 2 sisi", promo: false },
+];
+
+// Global State
+let products = [];
+let cart = JSON.parse(localStorage.getItem('printProCart')) || [];
+
+//--- INIT
+document.addEventListener('DOMContentLoaded', () => {
+  fetchProducts();
+  updateCartUI();
+  initChart();
+
+// Remove Loader
+setTimeout(() => {
+    const loader = document.getElementById('loader');
+    if (loader) loader.style.display = 'none';
+  }, 800);
+  
+// Scroll Handler
+window.addEventListener('scroll', () => {
+    const btnTop = document.getElementById('scrollTopBtn');
+    if (!btnTop) return;
+
+    if (window.scrollY > 300) {
+      btnTop.style.display = 'flex';
+    } else {
+      btnTop.style.display = 'none';
+    }
+  });
+});
+
+// FETCH DATA
+async function fetchProducts() {
+try {
+
+// Coba fetch dari API
+// Karena ini demo, kita akan paksa masuk ke catch jika ID_SHEET masih default
+const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("Gagal ambil data");
+
+    const data = await response.json();
+
+    if (Array.isArray(data) && data.length > 0) {
+
+      products = data.map((item, i) => ({
+        id: item.id || i + 1,
+        nama: item.nama || item.Nama || "Produk",
+        kategori: item.kategori || "Lainnya",
+        harga: Number(item.harga) || 0,
+        gambar: item.gambar || "https://picsum.photos/300/200",
+        deskripsi: item.deskripsi || "",
+        promo: item.promo === true || item.promo === "TRUE"
+      }));
+
+    } else {
+      products = MOCK_PRODUCTS;
+    }
+
+  } catch (error) {
+    console.error("Gagal koneksi ke Sheet, menggunakan data mockup:", error);
+    products = MOCK_PRODUCTS;
+  }
+    renderProducts(products);
+}
+
+// RENDER PRODUK
+function renderProducts(data) {
+
+  const container = document.getElementById('product-list');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  let htmlBuffer = '';
+
+  data.forEach((p, i) => {
+
+    const id = p.id || i + 1;
+    const nama = p.nama || "Produk";
+    const kategori = p.kategori || "-";
+    const deskripsi = p.deskripsi || "";
+    const gambar = p.gambar || "https://picsum.photos/300/200";
+    const harga = p.harga || 0;
+
+    const isPromo = p.promo ? '<span class="badge-promo">Promo</span>' : '';
+
+    htmlBuffer += `
+    <div class="col-lg-3 col-md-4 col-sm-6 animate__animated animate__fadeIn">
+      <div class="product-card h-100 d-flex flex-column">
+
+        <div class="product-img-wrapper">
+          ${isPromo}
+          <img src="${gambar}" alt="${nama}" loading="lazy">
+        </div>
+
+        <div class="p-3 d-flex flex-column flex-grow-1">
+          <small class="text-secondary-custom mb-1">${kategori}</small>
+          <h5 class="fw-bold mb-1">${nama}</h5>
+          <p class="text-muted small mb-2">${deskripsi}</p>
+
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-primary-custom">
+              Rp ${formatRupiah(harga)}
+            </span>
+
+            <button onclick="addToCart(${id})"
+              class="btn btn-sm btn-outline-primary rounded-circle">
+              <i class="fas fa-plus"></i>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = htmlBuffer;
+
+  // Re-init filters
+  if (typeof setupFilters === 'function') {
+    setupFilters();
+  }
+}
+
+// FILTER KATEGORI
+function setupFilters() {
+
+  const wrapper = document.getElementById('category-filters');
+  if (!wrapper || wrapper.dataset.ready) return;
+
+  wrapper.dataset.ready = "1";
+
+  const buttons = wrapper.querySelectorAll('button');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      if (filter === 'all') {
+        renderProducts(products);
+      } else {
+        const filtered = products.filter(p => p.kategori === filter);
+        renderProducts(filtered);
+      }
+    });
+  });
+}
+
+//CART LOGIC
+function addToCart(id) {
+  const offcanvas = new bootstrap.Offcanvas('#cartOffcanvas');
+  offcanvas.show();
+
+  const product = products.find(p => p.id == id);
+  if (!product) return;
+
+  const existingItem = cart.find(item => item.id == id);
+
+  if (existingItem) {
+    existingItem.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+
+  saveCart();
+  updateCartUI();
+
+  alert('Produk masuk keranjang!');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id != id);
+  saveCart();
+  updateCartUI();
+}
+
+function changeQty(id, change) {
+
+  const item = cart.find(item => item.id == id);
+  if (!item) return;
+
+  item.qty += change;
+  if (item.qty < 1) item.qty = 1;
+
+  saveCart();
+  updateCartUI();
+}
+
+function saveCart() {
+  localStorage.setItem('printProCart', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+
+  const container = document.getElementById('cart-items-container');
+  const badge = document.getElementById('cart-count');
+  const totalEl = document.getElementById('cart-total-price');
+  const btnCheckout = document.getElementById('btn-checkout');
+
+  if (!container || !badge || !totalEl || !btnCheckout) return;
+
+  // hitung total qty
+  const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+  badge.innerText = totalQty;
+  badge.style.display = totalQty ? 'inline-block' : 'none';
+
+  // jika kosong
+  if (cart.length === 0) {
+
+    container.innerHTML = `
+      <div class="text-center mt-5 text-muted">
+        <i class="fas fa-shopping-cart fa-3x mb-3 opacity-25"></i>
+        <p>Keranjang masih kosong.</p>
+      </div>`;
+
+    btnCheckout.disabled = true;
+    totalEl.innerText = "Rp 0";
+    return;
+  }
+
+  btnCheckout.disabled = false;
+
+  let total = 0;
+  let htmlBuffer = '';
+
+  cart.forEach(item => {
+
+    const harga = Number(item.harga) || 0;
+    const subtotal = harga * item.qty;
+    total += subtotal;
+
+    htmlBuffer += `
+    <div class="d-flex mb-3 border-bottom pb-3">
+      <img src="${item.gambar}" class="cart-item-img flex-shrink-0">
+
+      <div class="ms-3 flex-grow-1">
+        <h6 class="mb-0 fw-bold text-truncate" style="max-width:150px;">
+          ${item.nama}
+        </h6>
+
+        <small class="text-muted">
+          Rp ${formatRupiah(harga)}
+        </small>
+
+        <div class="d-flex justify-content-between align-items-center mt-2">
+
+          <div class="input-group input-group-sm" style="width:90px;">
+            <button class="btn btn-outline-secondary"
+              onclick="changeQty(${item.id}, -1)">-</button>
+
+            <input type="text"
+              class="form-control text-center p-0"
+              value="${item.qty}" readonly>
+
+            <button class="btn btn-outline-secondary"
+              onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+
+          <button class="btn btn-link text-danger p-0"
+            onclick="removeFromCart(${item.id})">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = htmlBuffer;
+  totalEl.innerText = "Rp " + formatRupiah(total);
+}
+
+// CHECKOUT WHATSAPP
+function processCheckout() {
+
+  const nameEl = document.getElementById('cust-name');
+  const addrEl = document.getElementById('cust-address');
+  const noteEl = document.getElementById('cust-note');
+
+  if (!nameEl || !addrEl) return;
+
+  const name = nameEl.value.trim();
+  const address = addrEl.value.trim();
+  const note = noteEl ? noteEl.value.trim() : '';
+
+  if (!name || !address) {
+    alert("Mohon lengkapi nama dan alamat.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Keranjang masih kosong.");
+    return;
+  }
+
+  let message = `*HALO PRINTPRO, SAYA MAU ORDER*\n\n`;
+  message += `Nama: ${name}\n`;
+  message += `Alamat: ${address}\n`;
+  if (note) message += `Catatan: ${note}\n\n`;
+
+  message += `*DETAIL PESANAN:*\n`;
+
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    const harga = Number(item.harga) || 0;
+    const sub = harga * item.qty;
+    total += sub;
+
+    message += `${index+1}. ${item.nama} (${item.qty}x) - Rp ${formatRupiah(sub)}\n`;
+  });
+
+  message += `\n*TOTAL: Rp ${formatRupiah(total)}*`;
+
+  const encoded = encodeURIComponent(message);
+
+  window.open(
+    `https://wa.me/6285819419268?text=${encoded}`,
+    '_blank'
+  );
+
+  // clear cart
+  cart = [];
+  saveCart();
+  updateCartUI();
+
+  // tutup modal (aman)
+  const modalEl = document.getElementById('checkoutModal');
+  const modal = bootstrap.Modal.getInstance(modalEl);
+  if (modal) modal.hide();
+}
+
+// ESTIMATOR
+const estForm = document.getElementById('estimator-form');
+
+if (estForm) {
+  estForm.addEventListener('change', calculateEstimation);
+  estForm.addEventListener('keyup', calculateEstimation);
+}
+
+function calculateEstimation() {
+
+  const length = Number(document.getElementById('est-length')?.value) || 0;
+  const width = Number(document.getElementById('est-width')?.value) || 0;
+  const pricePerMeter = Number(document.getElementById('est-material')?.value) || 0;
+  const qty = Number(document.getElementById('est-qty')?.value) || 1;
+
+  const area = length * width;
+
+  // minimal 1 m2
+  const calcArea = area < 1 ? 1 : area;
+
+  const total = calcArea * pricePerMeter * qty;
+
+  const totalEl = document.getElementById('est-total');
+  if (totalEl) {
+    totalEl.innerText = "Rp " + formatRupiah(total);
+  }
+}
+
+//HELPER: FORMAT RUPIAH
+function formatRupiah(angka) {
+  return "Rp " + new Intl.NumberFormat('id-ID').format(angka);
+}
+
+// CHART JS (DUMMY DATA)
+function initChart() {
+
+  const canvas = document.getElementById('salesChart');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+      datasets: [{
+        label: 'Total Pesanan',
+        data: [120, 190, 300, 500, 200, 350],
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+}
+
+function revealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    for (let el of reveals) {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 120;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add("active");
+        }
+    }
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+
+</script>
+</body>
+</html>
